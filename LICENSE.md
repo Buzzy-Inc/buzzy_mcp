@@ -1,3 +1,14 @@
+# Repository documentation license
+
+This repository documents Buzzy's hosted MCP service and its Agentic Canvas
+for Video Generation, including Long AI Films, Marketing Ads, Social Media
+Video, Short Drama, and reusable AI production workflows.
+
+The MIT License below applies to original documentation included in this
+repository. Buzzy's hosted implementation, proprietary canvas and workflow
+systems, trademarks, third-party models, and generated assets are not included
+in this license and remain subject to their applicable terms.
+
 MIT License
 
 Copyright (c) 2026 Buzzy AI, Inc.
