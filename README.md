@@ -6,7 +6,7 @@ Buzzy is an agentic canvas for video creation: a workspace for developing an ide
 
 The focus is the whole creative process. Image, video, and audio generation are building blocks within a connected production workflow. Plan the story, develop its visual world, produce scenes, and review the results through conversation.
 
-[Install in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad8acf81ccc819193bc600c3a69f612) · [Explore Buzzy](https://www.buzzy.now)
+[Install in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad8acf81ccc819193bc600c3a69f612) · [Add to Cursor](https://cursor.com/install-mcp?name=buzzy&config=eyJ1cmwiOiJodHRwczovL21jcC5idXp6eS5ub3cvbWNwIn0%3D) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522buzzy%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.buzzy.now%252Fmcp%2522%257D) · [Claude Code](#claude-code) · [Codex CLI](#codex-cli) · [Gemini CLI](#gemini-cli) · [Claude](#claude-web-and-desktop) · [Explore Buzzy](https://www.buzzy.now)
 
 ## Four core creative directions
 
@@ -66,19 +66,55 @@ Transport: Streamable HTTP
 Authentication: Buzzy OAuth
 ```
 
-Claude Code:
+### Claude Code
 
 ```bash
 claude mcp add --transport http buzzy https://mcp.buzzy.now/mcp
 ```
 
-Codex CLI:
+Then run `/mcp` in Claude Code and sign in to Buzzy.
+
+### Codex CLI
 
 ```bash
 codex mcp add buzzy --url https://mcp.buzzy.now/mcp
 ```
 
-For another MCP client, add this endpoint through its remote-server setup and complete OAuth if supported. Client formats and authentication support vary; test compatibility individually. The ChatGPT plugin above is the published distribution route documented here.
+### Gemini CLI
+
+```bash
+gemini mcp add --transport http buzzy https://mcp.buzzy.now/mcp
+```
+
+Then run `/mcp auth buzzy` in Gemini CLI and sign in to Buzzy.
+
+### Cursor
+
+[Add to Cursor](https://cursor.com/install-mcp?name=buzzy&config=eyJ1cmwiOiJodHRwczovL21jcC5idXp6eS5ub3cvbWNwIn0%3D), or add this to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "buzzy": { "url": "https://mcp.buzzy.now/mcp" }
+  }
+}
+```
+
+### VS Code
+
+[Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522buzzy%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.buzzy.now%252Fmcp%2522%257D), or run:
+
+```bash
+code --add-mcp '{"name":"buzzy","type":"http","url":"https://mcp.buzzy.now/mcp"}'
+```
+
+### Claude (web and desktop)
+
+Open [Settings > Connectors](https://claude.ai/customize/connectors), choose **Add custom connector**, paste `https://mcp.buzzy.now/mcp`, and sign in with Buzzy OAuth. Team and Enterprise owners add it from organization settings.
+
+### Other MCP clients
+
+Add `https://mcp.buzzy.now/mcp` as a remote Streamable HTTP server and complete Buzzy OAuth. Client formats and authentication support vary; test compatibility individually.
 
 Do not commit credentials, tokens, cookies, or client secrets to a public repository.
 
